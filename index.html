@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hThDEvChLtlNQMDbkFgAtN/vhlrHTgQegVE3UXHPRHw='; script-src-attr 'none'; style-src 'unsafe-inline'; connect-src https://ptpxtwvrvpbmrrjkixrr.supabase.co; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Vivian 管理中心</title>
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mnym7ytgHHkcF1e0QbBG+2upkRS4EToC5inX68q4cHQ='; script-src-attr 'none'; style-src 'unsafe-inline'; connect-src https://ptpxtwvrvpbmrrjkixrr.supabase.co; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Vivian 管理中心</title>
 <style>
 :root{--bg:#f7f3eb;--paper:#fffdf8;--ink:#51483e;--muted:#8b8175;--line:#e9e0d3;--accent:#9b8064;--accent2:#78634e;--danger:#a65c50;--green:#6e866d;--shadow:0 12px 34px #5a493012}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{border:0;border-radius:12px;padding:10px 15px;background:var(--accent);color:white;cursor:pointer}button:hover{background:var(--accent2)}button.secondary{background:#eee7dc;color:var(--ink)}button.danger{background:var(--danger)}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}.brand{margin:10px 0 24px}.brand small{letter-spacing:.18em;color:var(--muted)}h1{font-size:27px;margin:4px 0;font-weight:650}h2{font-size:18px;margin:0 0 14px}.sub{color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin:16px 0}.login{max-width:430px;margin:9vh auto}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;color:var(--muted)}input,select{width:100%;border:1px solid var(--line);background:#fffefa;border-radius:11px;padding:11px 12px;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--accent)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.hidden{display:none!important}.msg{padding:10px 12px;border-radius:11px;background:#f1ece3;color:var(--muted);margin:12px 0}.msg.error{background:#f8eae6;color:#914c42}.msg.success{background:#eaf0e7;color:#536c51}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-weight:600;background:#fbf8f1}td .actions{display:flex;gap:6px;flex-wrap:wrap}td button{padding:7px 10px;font-size:12px}.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#eee7dc;font-size:12px}.pill.active{background:#e8efe5;color:#526b50}.pill.disabled{background:#f7e8e4;color:#96564d}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.license-output{word-break:break-all;background:#f3eee5;padding:14px;border-radius:12px;margin-top:12px}.license-output strong{font-size:18px;letter-spacing:.04em}.muted{color:var(--muted);font-size:13px}.device-list{padding-left:18px}.device-list li{margin:9px 0}.topnote{font-size:13px;color:var(--muted)}@media(max-width:600px){.panel{padding:17px}.wrap{padding:18px 12px 40px}h1{font-size:23px}}
@@ -10,8 +10,8 @@
 @media print{body *{visibility:hidden}body.study #report,body.study #report *{visibility:visible}body.study #report{position:absolute;left:0;top:0;width:100%;padding:12px}#shareTitle{display:block;font-size:23px;font-weight:bold}body.study #study>*:not(#report),.brand,#tabs,#licPanel{display:none!important}#curve{max-width:450px}#study .panel{box-shadow:none;break-inside:avoid}#study td{padding:6px}#study #model{appearance:none;border:0;padding:0;font-weight:bold}body{background:white}}
 
 #etfDayR{margin-top:14px}#etfDayR[hidden]{display:none}#etfDayR h2{font-size:16px;margin:0}#etfDayR label{font-weight:600}
-#etfDayR .ed-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
-#etfDayR .ed-scroll{overflow-x:auto}#etfDayR table{min-width:630px}#etfDayR small{display:block;margin-top:3px}
+#etfDayR .ed-head,#tmfDayR .ed-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+#etfDayR .ed-scroll,#tmfDayR .ed-scroll{overflow-x:auto}#etfDayR table,#tmfDayR table{min-width:630px}#etfDayR small{display:block;margin-top:3px}
 #etfDayR #etfDayStatus{margin:8px 0}
 
 #crossR{margin-top:14px}#crossR [hidden],#crossR[hidden]{display:none}
@@ -28,10 +28,7 @@
 <section id="study" hidden>
 <div class="rline"><h1 id="heading"></h1><select id="period" aria-label="統計期間"><option value="0">全部期間</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option></select></div>
 <div class="rline panel" id="switch"><div id="kinds"></div><button class="secondary" id="reload">更新</button></div>
-<section id="dualBox" class="panel" hidden><h2>新舊策略比較 · 每日首筆</h2>
-<label>張數 <select id="lotsD"><option value="1">1 張</option><option value="2">2 張</option></select></label>
-<label>確認後進場 <select id="lagD"><option value="1">1 分鐘</option><option value="2">2 分鐘</option></select></label>
-<p class="muted">獨立試算 · 回看 10 根，停損 1.5%，觸價 K 收完後等 2 分鐘，最晚 13:22。新策略須同時通過量與 VWAP。點選策略看逐日結果。</p><div id="dtable"></div><details><summary id="dtitle"></summary><div id="dlog"></div></details><small>每邊手續費最低 20 元，每張來回滑價 40 元，賣出稅 0.1%。VWAP 用分鐘典型價加權估算。下方原策略報表與匯出另計。</small></section>
+
 <section id="versionPanel" class="panel" hidden><div class="ed-head"><h2>原策略報表版本</h2><label><select id="etfDayVersion" aria-label="回測版本"><option value="current" selected>目前版：1 分進場</option><option value="original">原版：2 分進場</option></select></label></div><p class="muted">同步切換每日明細、累積曲線與策略比較。交叉回測可獨立設定。</p></section>
 <div id="etfModeHint" class="muted" hidden></div>
 <div id="msgR"  aria-live="polite"></div>
@@ -43,11 +40,15 @@
  <p class="muted">歷史模擬，微台 1 口、每筆扣 80 元。已回測且無交易才顯示 0 元；行情未齊或缺參考不列為 0 元。</p>
 </section>
 <section class="panel" id="etfDayR" hidden>
- <div class="ed-head"><h2>按交易日看回測</h2><label>交易日 <select id="etfDayPick"></select></label></div>
+ <div class="ed-head"><h2>按交易日看回測</h2><label>交易日 <select id="etfDayPick"></select></label><label>策略 <select id="etfDayPlan"><option value="10">回看 10 根</option><option value="15">回看 15 根</option></select></label><label>停利 <select id="etfDayTp"><option value="TAIL">尾盤停利</option><option value="TP3">3% 停利</option><option value="TP8">8% 停利</option></select></label></div>
  <p class="muted" id="etfDayRule"></p>
  <p class="muted" id="etfDayStatus" aria-live="polite"></p>
- <div class="ed-scroll" id="etfDayTable" hidden><table><thead><tr><th>策略</th><th>方向</th><th>確認</th><th>進場／價</th><th>出場／價</th><th>原因</th><th>淨損益</th></tr></thead><tbody id="etfDayRows"></tbody></table></div>
+ <div class="ed-scroll" id="etfDayTable" hidden><table><thead><tr><th>第幾筆</th><th>方向</th><th>確認</th><th>進場／價</th><th>出場／價</th><th>原因</th><th>淨損益</th></tr></thead><tbody id="etfDayRows"></tbody></table></div>
 </section>
+<section id="dualBox" class="panel" hidden><h2>新舊策略比較 · 每日首筆</h2>
+<label>張數 <select id="lotsD"><option value="1">1 張</option><option value="2">2 張</option></select></label>
+<label>確認後進場 <select id="lagD"><option value="1">1 分鐘</option><option value="2">2 分鐘</option></select></label>
+<p class="muted">獨立試算 · 回看 10 根，停損 1.5%，觸價 K 收完後等 2 分鐘，最晚 13:22。新策略須同時通過量與 VWAP。點選策略看逐日結果。</p><div id="dtable"></div><details><summary id="dtitle"></summary><div id="dlog"></div></details><small>每邊手續費最低 20 元，每張來回滑價 40 元，賣出稅 0.1%。VWAP 用分鐘典型價加權估算。下方原策略報表與匯出另計。</small></section>
 <section class="panel" id="crossR" hidden>
  <div class="crosshead"><h2>00685L 原策略 · 1 張</h2><button class="secondary" type="button" id="crossRun">讀取並比較</button></div>
  <p class="muted" id="crossStatus" role="status"></p>
@@ -231,13 +232,13 @@ async function renderEtfDay(){
 function paintEtfDay(day,current=null){
  const today=dateTW();
  const session=data?.sessions.find(x=>x.trade_day===day);
- const rows=(current?.rows??(data?.trades??[])).filter(t=>t.trade_day===day&&t.mode===mode)
+ const rows=(current?.rows??(data?.trades??[])).filter(t=>t.trade_day===day&&t.mode===mode&&Number(t.lookback)===Number($('etfDayPlan').value)&&t.scenario===$('etfDayTp').value)
  .sort((a,b)=>Number(a.lookback)-Number(b.lookback)||['TAIL','TP3','TP8'].indexOf(a.scenario)-['TAIL','TP3','TP8'].indexOf(b.scenario)||Number(a.leg)-Number(b.leg));
  const stat=String(session?.replay_status??'').toUpperCase(),gate=String(session?.gate??'').toUpperCase(),quality=session?.window_status;
  const done=['DONE','SUCCESS','ALREADY_DONE','COMPLETE','COMPLETED'].includes(stat);
  const skipped=etfDayReasons[stat.replace(/^GATE_/,'')]&&stat.startsWith('GATE_')?etfDayReasons[stat.replace(/^GATE_/,'')]:etfDayReasons[gate];
- const status=$('etfDayStatus');
- if(rows.length)status.textContent=day+'｜'+(mode==='first'?'每日首筆':'獲利續做')+'｜'+rows.length+' 筆模擬明細（不同策略分開看，不加總）';
+ const status=$('etfDayStatus');status.className='muted';
+ if(rows.length){const total=rows.reduce((a,t)=>a+Number(t.net),0);status.textContent=day+'｜'+rows.length+' 筆｜淨損益 '+dollars(total)+' 元';status.className=total>0?'pos':total<0?'neg':'muted';}
  else if(current)status.textContent=current.missing?'本日沒有可顯示的模擬交易：策略行情缺漏。':'本日沒有符合目前版條件的模擬交易。';
  else if(!session)status.textContent=(day===today?'今天':'這一天')+'在管理中心尚無行情或回測紀錄。更新看盤頁不會補登。';
  else if(skipped)status.textContent='有行情紀錄，未列入回測：'+skipped+'。';
@@ -248,16 +249,17 @@ function paintEtfDay(day,current=null){
  if(current?.missing&&rows.length)status.textContent+='｜另有缺價略過的訊號';
  $('etfDayTable').hidden=!rows.length;
  $('etfDayRows').replaceChildren(...rows.map(t=>{
-  const tr=document.createElement('tr'),name=t.lookback+' 根 · '+etfTakeProfit(t.scenario);
+  const tr=document.createElement('tr'),name=t.leg||'—';
   const net=t.net==null||t.net===''?NaN:Number(t.net);
   const values=[name,Number(t.direction)===1?'多':Number(t.direction)===-1?'空':'—',etfDayTime(t.confirm_min),etfDayTime(t.entry_min)+'／'+etfDayPrice(t.entry_price),etfDayTime(t.exit_min)+'／'+etfDayPrice(t.exit_price),t.reason||'—',Number.isFinite(net)?dollars(net):'—'];
   values.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===6&&Number.isFinite(net))td.className=net<0?'neg':'pos';tr.append(td)});
-  if(t.model){const small=document.createElement('small');small.className='muted';small.textContent=t.model+(mode==='wins'&&t.leg?' · 第 '+t.leg+' 筆':'');tr.firstChild.append(small)}
+  
   return tr;
  }));
 }
 $('etfDayPick').onchange=()=>{chosenEtfDay=$('etfDayPick').value;renderEtfDay()};
 $('etfDayVersion').onchange=()=>reload(true);
+for(const id of ['etfDayPlan','etfDayTp'])$(id).onchange=renderEtfDay;
 function showEtfDay(){
  const today=dateTW(),dates=[...new Set([today,...data.sessions.map(x=>x.trade_day),...data.trades.map(x=>x.trade_day)].filter(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)))].sort().reverse();
  const pick=$('etfDayPick');pick.replaceChildren(...dates.map(d=>new Option(d+(d===today?'（今天）':''),d)));
